@@ -3,16 +3,256 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Contoh Video HTML</title>
+  <title>Tugas 2 - Menampilkan Video dengan HTML5</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+      min-height: 100vh;
+      color: #e0e0e0;
+      padding: 40px 20px;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    header h1 {
+      font-size: 2.2rem;
+      color: #ffffff;
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+
+    header p.subtitle {
+      font-size: 1.1rem;
+      color: #a0c4ff;
+      font-weight: 300;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 32px;
+      margin-bottom: 30px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    }
+
+    .card h2 {
+      font-size: 1.4rem;
+      color: #ffffff;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .card h2::before {
+      content: '';
+      display: inline-block;
+      width: 4px;
+      height: 24px;
+      background: #a0c4ff;
+      border-radius: 2px;
+    }
+
+    .video-wrapper {
+      position: relative;
+      width: 100%;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+      margin-bottom: 16px;
+    }
+
+    .video-wrapper video {
+      width: 100%;
+      display: block;
+      border-radius: 12px;
+    }
+
+    .video-caption {
+      text-align: center;
+      font-size: 0.9rem;
+      color: #8a9bb0;
+      margin-top: 12px;
+      font-style: italic;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .info-item {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      padding: 16px;
+    }
+
+    .info-item .label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #a0c4ff;
+      margin-bottom: 6px;
+    }
+
+    .info-item .value {
+      font-size: 1rem;
+      color: #ffffff;
+      font-weight: 500;
+    }
+
+    .description {
+      line-height: 1.8;
+      color: #c0c0c0;
+      font-size: 1rem;
+    }
+
+    .description ul {
+      margin-top: 12px;
+      padding-left: 20px;
+    }
+
+    .description ul li {
+      margin-bottom: 8px;
+    }
+
+    .tech-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .badge {
+      background: rgba(160, 196, 255, 0.15);
+      border: 1px solid rgba(160, 196, 255, 0.3);
+      color: #a0c4ff;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      color: #6a7a8a;
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 600px) {
+      header h1 {
+        font-size: 1.6rem;
+      }
+
+      .card {
+        padding: 20px;
+      }
+
+      .info-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
 </head>
 <body>
 
-  <h2>Menampilkan Video dengan HTML</h2>
-  
-  <video controls width="600">
-    <source src="vidio.mp4" type="video/mp4">
-    Browser Anda tidak mendukung pemutar video HTML5.
-  </video>
+  <div class="container">
+    <header>
+      <h1>Tugas 2 - Pemrograman Web</h1>
+      <p class="subtitle">Menampilkan Video menggunakan HTML5</p>
+    </header>
+
+    <!-- Video Section -->
+    <div class="card">
+      <h2>Video Pembelajaran</h2>
+      <div class="video-wrapper">
+        <video controls preload="metadata">
+          <source src="vidio.mp4" type="video/mp4">
+          Browser Anda tidak mendukung pemutar video HTML5.
+        </video>
+      </div>
+      <p class="video-caption">Klik tombol play untuk memutar video</p>
+    </div>
+
+    <!-- Informasi Tugas -->
+    <div class="card">
+      <h2>Informasi Tugas</h2>
+      <div class="info-grid">
+        <div class="info-item">
+          <div class="label">Mata Kuliah</div>
+          <div class="value">Pemrograman Web</div>
+        </div>
+        <div class="info-item">
+          <div class="label">Tugas Ke</div>
+          <div class="value">2 (Dua)</div>
+        </div>
+        <div class="info-item">
+          <div class="label">Topik</div>
+          <div class="value">HTML5 Video</div>
+        </div>
+        <div class="info-item">
+          <div class="label">Format</div>
+          <div class="value">MP4</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Deskripsi -->
+    <div class="card">
+      <h2>Deskripsi</h2>
+      <div class="description">
+        <p>
+          Tugas ini bertujuan untuk mempelajari cara menampilkan video pada halaman web 
+          menggunakan elemen <code>&lt;video&gt;</code> pada HTML5. Dengan fitur ini, 
+          video dapat diputar langsung di browser tanpa memerlukan plugin tambahan.
+        </p>
+        <ul>
+          <li>Menggunakan tag <code>&lt;video&gt;</code> dengan atribut <code>controls</code></li>
+          <li>Mendukung format video MP4</li>
+          <li>Tampilan responsif untuk berbagai ukuran layar</li>
+          <li>Desain modern dengan CSS3</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Teknologi yang Digunakan -->
+    <div class="card">
+      <h2>Teknologi yang Digunakan</h2>
+      <div class="tech-badges">
+        <span class="badge">HTML5</span>
+        <span class="badge">CSS3</span>
+        <span class="badge">Responsive Design</span>
+        <span class="badge">Video Embedding</span>
+      </div>
+    </div>
+
+    <footer>
+      <p>&copy; 2025 - Tugas Pemrograman Web</p>
+    </footer>
+  </div>
 
 </body>
 </html>
